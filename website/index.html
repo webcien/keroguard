@@ -67,7 +67,28 @@
           <a href="./" aria-current="page" data-lang-pick="en" hreflang="en">EN</a>
           <a href="./es/?lang=es" data-lang-pick="es" hreflang="es">ES</a>
         </div>
-        <a class="btn btn-primary btn-sm" href="#deploy">Download v1.0.0</a>
+        <a class="btn btn-primary btn-sm header-cta-desktop" href="#deploy">Download v1.0.0</a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation menu">
+          <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-nav" class="mobile-drawer" hidden>
+      <div class="container">
+        <nav aria-label="Mobile navigation">
+          <ul class="mobile-nav-list">
+            <li><a href="#architecture">Architecture</a></li>
+            <li><a href="#how-it-works">How it works</a></li>
+            <li><a href="#compare">Compare</a></li>
+            <li><a href="#deploy">5-Min Deploy</a></li>
+          </ul>
+        </nav>
+        <div class="mobile-drawer-cta">
+          <a class="btn btn-primary" href="#deploy">↓ Download v1.0.0</a>
+          <a class="btn btn-secondary" href="https://github.com/webcien/keroguard" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+        </div>
       </div>
     </div>
   </header>
@@ -104,7 +125,7 @@
         <aside class="sim-card" aria-label="Interactive KeroGuard protocol simulator">
           <div class="sim-top">
             <span class="sim-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-            <span>&lt;kero-guard&gt; · Zero-Oracle Live Simulator</span>
+            <span class="sim-top-title">&lt;kero-guard&gt; · Zero-Oracle Live Simulator</span>
           </div>
           <div class="sim-body">
             <div class="sim-modes" role="group" aria-label="Select traffic scenario">
@@ -112,7 +133,7 @@
               <button type="button" class="sim-mode-btn" data-sim-mode="accessible" aria-pressed="false">2. Assistive Tech (WCAG)</button>
               <button type="button" class="sim-mode-btn" data-sim-mode="stepup" aria-pressed="false">3. Gray-Zone Step-Up</button>
               <button type="button" class="sim-mode-btn" data-sim-mode="agent" aria-pressed="false">4. Signed AI Agent</button>
-              <button type="button" class="sim-mode-btn" data-sim-mode="bot" aria-pressed="false" style="grid-column: 1 / -1;">5. Headless Bot (Watch Zero-Oracle Response)</button>
+              <button type="button" class="sim-mode-btn sim-mode-wide" data-sim-mode="bot" aria-pressed="false">5. Headless Bot (Watch Zero-Oracle Response)</button>
             </div>
 
             <div class="widget-preview" role="region" aria-label="Simulated widget preview">
@@ -277,73 +298,73 @@
         </div>
 
         <div class="table-wrap">
-          <table>
+          <table class="compare-table">
             <thead>
               <tr>
-                <th>Capability</th>
-                <th>reCAPTCHA</th>
-                <th>Turnstile</th>
-                <th>ALTCHA</th>
-                <th>Cap.js</th>
-                <th class="col-kg">KeroGuard v1.0</th>
+                <th scope="col">Capability</th>
+                <th scope="col">reCAPTCHA</th>
+                <th scope="col">Turnstile</th>
+                <th scope="col">ALTCHA</th>
+                <th scope="col">Cap.js</th>
+                <th scope="col" class="col-kg">KeroGuard v1.0</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>100% self-hosted (0 third-party calls)</td>
-                <td>No (SaaS)</td>
-                <td>No (SaaS)</td>
-                <td>Yes</td>
-                <td>Yes</td>
-                <td class="col-kg">Yes (0 runtime deps)</td>
+                <td class="col-cap" data-label="Capability">100% self-hosted (0 third-party calls)</td>
+                <td data-label="reCAPTCHA">No (SaaS)</td>
+                <td data-label="Turnstile">No (SaaS)</td>
+                <td data-label="ALTCHA">Yes</td>
+                <td data-label="Cap.js">Yes</td>
+                <td class="col-kg" data-label="KeroGuard v1.0">Yes (0 runtime deps)</td>
               </tr>
               <tr>
-                <td>Shared hosting Apache / LiteSpeed (no Docker/Node)</td>
-                <td>N/A</td>
-                <td>N/A</td>
-                <td>Yes</td>
-                <td>No</td>
-                <td class="col-kg">Yes (FTP ZIP &amp; Composer)</td>
+                <td class="col-cap" data-label="Capability">Shared hosting Apache / LiteSpeed (no Docker/Node)</td>
+                <td data-label="reCAPTCHA">N/A</td>
+                <td data-label="Turnstile">N/A</td>
+                <td data-label="ALTCHA">Yes</td>
+                <td data-label="Cap.js">No</td>
+                <td class="col-kg" data-label="KeroGuard v1.0">Yes (FTP ZIP &amp; Composer)</td>
               </tr>
               <tr>
-                <td>Low-variance + memory-hard PoW</td>
-                <td>Proprietary</td>
-                <td>Proprietary</td>
-                <td>Yes</td>
-                <td>k-subpuzzles</td>
-                <td class="col-kg">blake2b_k16 + argon2id_lite</td>
+                <td class="col-cap" data-label="Capability">Low-variance + memory-hard PoW</td>
+                <td data-label="reCAPTCHA">Proprietary</td>
+                <td data-label="Turnstile">Proprietary</td>
+                <td data-label="ALTCHA">Yes</td>
+                <td data-label="Cap.js">k-subpuzzles</td>
+                <td class="col-kg" data-label="KeroGuard v1.0">blake2b_k16 + argon2id_lite</td>
               </tr>
               <tr>
-                <td>Explainable server-side scoring + reason codes</td>
-                <td>Closed SaaS</td>
-                <td>Closed SaaS</td>
-                <td>Commercial only</td>
-                <td>Partial</td>
-                <td class="col-kg">Open-source log-odds + CUSUM</td>
+                <td class="col-cap" data-label="Capability">Explainable server-side scoring + reason codes</td>
+                <td data-label="reCAPTCHA">Closed SaaS</td>
+                <td data-label="Turnstile">Closed SaaS</td>
+                <td data-label="ALTCHA">Commercial only</td>
+                <td data-label="Cap.js">Partial</td>
+                <td class="col-kg" data-label="KeroGuard v1.0">Open-source log-odds + CUSUM</td>
               </tr>
               <tr>
-                <td>IETF Web Bot Auth (signed legitimate agents)</td>
-                <td>No</td>
-                <td>CF ecosystem</td>
-                <td>No</td>
-                <td>No</td>
-                <td class="col-kg">Yes (per-action policy)</td>
+                <td class="col-cap" data-label="Capability">IETF Web Bot Auth (signed legitimate agents)</td>
+                <td data-label="reCAPTCHA">No</td>
+                <td data-label="Turnstile">CF ecosystem</td>
+                <td data-label="ALTCHA">No</td>
+                <td data-label="Cap.js">No</td>
+                <td class="col-kg" data-label="KeroGuard v1.0">Yes (per-action policy)</td>
               </tr>
               <tr>
-                <td>Multi-tenant Hub + isolated SQLite WAL per site</td>
-                <td>N/A</td>
-                <td>N/A</td>
-                <td>Limited</td>
-                <td>Yes</td>
-                <td class="col-kg">Yes + PASETO v4 &amp; JWKS</td>
+                <td class="col-cap" data-label="Capability">Multi-tenant Hub + isolated SQLite WAL per site</td>
+                <td data-label="reCAPTCHA">N/A</td>
+                <td data-label="Turnstile">N/A</td>
+                <td data-label="ALTCHA">Limited</td>
+                <td data-label="Cap.js">Yes</td>
+                <td class="col-kg" data-label="KeroGuard v1.0">Yes + PASETO v4 &amp; JWKS</td>
               </tr>
               <tr>
-                <td>WCAG 2.2 AA without puzzles or timers</td>
-                <td>Low</td>
-                <td>High</td>
-                <td>High</td>
-                <td>High</td>
-                <td class="col-kg">0 axe-core errors · 0 AT blocks</td>
+                <td class="col-cap" data-label="Capability">WCAG 2.2 AA without puzzles or timers</td>
+                <td data-label="reCAPTCHA">Low</td>
+                <td data-label="Turnstile">High</td>
+                <td data-label="ALTCHA">High</td>
+                <td data-label="Cap.js">High</td>
+                <td class="col-kg" data-label="KeroGuard v1.0">0 axe-core errors · 0 AT blocks</td>
               </tr>
             </tbody>
           </table>
@@ -391,9 +412,9 @@
 
         <div class="dl-subbar">
           <a href="./downloads/release-checksums-sha256.txt" target="_blank" rel="noopener">Verify SHA-256 Checksums ↗</a>
-          <span>·</span>
+          <span class="subbar-sep" aria-hidden="true">·</span>
           <a href="https://github.com/webcien/keroguard/tree/v1.0.0" target="_blank" rel="noopener noreferrer">Browse v1.0.0 Source on GitHub ↗</a>
-          <span>·</span>
+          <span class="subbar-sep" aria-hidden="true">·</span>
           <a href="https://github.com/webcien/keroguard/archive/refs/tags/v1.0.0.zip" target="_blank" rel="noopener noreferrer">Full Monorepo Source (.zip) ↗</a>
         </div>
 
@@ -408,8 +429,8 @@
 
           <div id="panel-ftp" class="tab-panel" role="tabpanel" aria-labelledby="tab-ftp">
             <div class="tab-dl-row">
-              <span>Ready-to-upload bundle for cPanel, Plesk, DirectAdmin, or FTP (no Composer required).</span>
-              <a class="btn btn-primary btn-sm" href="./downloads/keroguard-shared-hosting-v1.0.0.zip" download>↓ Download keroguard-shared-hosting-v1.0.0.zip</a>
+              <span class="tab-dl-text">Ready-to-upload bundle (<code>keroguard-shared-hosting-v1.0.0.zip</code>) for cPanel, Plesk, DirectAdmin, or FTP — no Composer required.</span>
+              <a class="btn btn-primary btn-sm" href="./downloads/keroguard-shared-hosting-v1.0.0.zip" download>↓ Download Hosting ZIP (121 KB)</a>
             </div>
             <div class="code-wrap">
               <button type="button" class="copy-btn" data-copy-target="code-ftp">Copy</button>
@@ -428,8 +449,8 @@ curl -I -H "Accept-Encoding: br" https://verify.yourdomain.com/assets/core.&lt;h
 
           <div id="panel-wp" class="tab-panel" role="tabpanel" aria-labelledby="tab-wp" hidden>
             <div class="tab-dl-row">
-              <span>Upload directly in WordPress Admin → Plugins → Add New → Upload Plugin (PHP 8.3+).</span>
-              <a class="btn btn-primary btn-sm" href="./downloads/keroguard-wordpress-v1.0.0.zip" download>↓ Download keroguard-wordpress-v1.0.0.zip</a>
+              <span class="tab-dl-text">Upload <code>keroguard-wordpress-v1.0.0.zip</code> in WP Admin → Plugins → Add New → Upload Plugin (PHP 8.3+).</span>
+              <a class="btn btn-primary btn-sm" href="./downloads/keroguard-wordpress-v1.0.0.zip" download>↓ Download WordPress ZIP (5.2 KB)</a>
             </div>
             <div class="code-wrap">
               <button type="button" class="copy-btn" data-copy-target="code-wp">Copy</button>
@@ -523,7 +544,7 @@ const verdict = await siteVerify({
 
   <footer class="site-footer">
     <div class="container footer-grid">
-      <div style="display:flex;align-items:center;gap:0.85rem;flex-wrap:wrap;">
+      <div class="footer-brand">
         <img src="./assets/logo.svg" alt="KeroGuard" width="136" height="30" />
         <span>© 2026 KeroGuard · MIT / Apache-2.0 · keroguard.com</span>
       </div>

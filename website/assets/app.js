@@ -9,6 +9,8 @@
     en: {
       copied: 'Copied',
       copy: 'Copy',
+      menuOpen: 'Open navigation menu',
+      menuClose: 'Close navigation menu',
       scenarios: {
         human: {
           status: 'Verified securely (blake2b_k16 · 84 ms)',
@@ -57,6 +59,8 @@
     es: {
       copied: 'Copiado',
       copy: 'Copiar',
+      menuOpen: 'Abrir menú de navegación',
+      menuClose: 'Cerrar menú de navegación',
       scenarios: {
         human: {
           status: 'Verificado de forma segura (blake2b_k16 · 84 ms)',
@@ -209,4 +213,38 @@
       }).catch(function () {});
     });
   });
+
+  // 5. Accessible Mobile Navigation Drawer
+  var menuBtn = document.getElementById('menu-toggle');
+  var mobileNav = document.getElementById('mobile-nav');
+  if (menuBtn && mobileNav) {
+    function setMenuOpen(open) {
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuBtn.setAttribute('aria-label', open ? COPY.menuClose : COPY.menuOpen);
+      mobileNav.hidden = !open;
+      mobileNav.classList.toggle('is-open', open);
+    }
+
+    menuBtn.addEventListener('click', function () {
+      var isOpen = menuBtn.getAttribute('aria-expanded') === 'true';
+      setMenuOpen(!isOpen);
+    });
+
+    mobileNav.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () { setMenuOpen(false); });
+    });
+
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') {
+        setMenuOpen(false);
+        menuBtn.focus();
+      }
+    });
+
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 980 && menuBtn.getAttribute('aria-expanded') === 'true') {
+        setMenuOpen(false);
+      }
+    });
+  }
 })();

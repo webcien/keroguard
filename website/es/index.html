@@ -67,7 +67,28 @@
           <a href="../?lang=en" data-lang-pick="en" hreflang="en">EN</a>
           <a href="./" aria-current="page" data-lang-pick="es" hreflang="es">ES</a>
         </div>
-        <a class="btn btn-primary btn-sm" href="#despliegue">Descargar v1.0.0</a>
+        <a class="btn btn-primary btn-sm header-cta-desktop" href="#despliegue">Descargar v1.0.0</a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Abrir menú de navegación">
+          <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-nav" class="mobile-drawer" hidden>
+      <div class="container">
+        <nav aria-label="Navegación móvil">
+          <ul class="mobile-nav-list">
+            <li><a href="#arquitectura">Arquitectura</a></li>
+            <li><a href="#como-funciona">Cómo funciona</a></li>
+            <li><a href="#comparativa">Comparativa</a></li>
+            <li><a href="#despliegue">Despliegue 5 min</a></li>
+          </ul>
+        </nav>
+        <div class="mobile-drawer-cta">
+          <a class="btn btn-primary" href="#despliegue">↓ Descargar v1.0.0</a>
+          <a class="btn btn-secondary" href="https://github.com/webcien/keroguard" target="_blank" rel="noopener noreferrer">Ver en GitHub ↗</a>
+        </div>
       </div>
     </div>
   </header>
@@ -104,7 +125,7 @@
         <aside class="sim-card" aria-label="Simulador interactivo del protocolo KeroGuard">
           <div class="sim-top">
             <span class="sim-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-            <span>&lt;kero-guard&gt; · Simulador Cero Oráculos</span>
+            <span class="sim-top-title">&lt;kero-guard&gt; · Simulador Cero Oráculos</span>
           </div>
           <div class="sim-body">
             <div class="sim-modes" role="group" aria-label="Selecciona un escenario de tráfico">
@@ -112,7 +133,7 @@
               <button type="button" class="sim-mode-btn" data-sim-mode="accessible" aria-pressed="false">2. Tecnología de Apoyo (WCAG)</button>
               <button type="button" class="sim-mode-btn" data-sim-mode="stepup" aria-pressed="false">3. Step-Up Zona Gris</button>
               <button type="button" class="sim-mode-btn" data-sim-mode="agent" aria-pressed="false">4. Agente IA Firmado</button>
-              <button type="button" class="sim-mode-btn" data-sim-mode="bot" aria-pressed="false" style="grid-column: 1 / -1;">5. Bot Headless (Observa la Respuesta Sin Oráculo)</button>
+              <button type="button" class="sim-mode-btn sim-mode-wide" data-sim-mode="bot" aria-pressed="false">5. Bot Headless (Observa la Respuesta Sin Oráculo)</button>
             </div>
 
             <div class="widget-preview" role="region" aria-label="Vista previa del widget">
@@ -277,73 +298,73 @@
         </div>
 
         <div class="table-wrap">
-          <table>
+          <table class="compare-table">
             <thead>
               <tr>
-                <th>Capacidad</th>
-                <th>reCAPTCHA</th>
-                <th>Turnstile</th>
-                <th>ALTCHA</th>
-                <th>Cap.js</th>
-                <th class="col-kg">KeroGuard v1.0</th>
+                <th scope="col">Capacidad</th>
+                <th scope="col">reCAPTCHA</th>
+                <th scope="col">Turnstile</th>
+                <th scope="col">ALTCHA</th>
+                <th scope="col">Cap.js</th>
+                <th scope="col" class="col-kg">KeroGuard v1.0</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>100% autoalojado (0 llamadas a terceros)</td>
-                <td>No (SaaS)</td>
-                <td>No (SaaS)</td>
-                <td>Sí</td>
-                <td>Sí</td>
-                <td class="col-kg">Sí (0 deps en runtime)</td>
+                <td class="col-cap" data-label="Capacidad">100% autoalojado (0 llamadas a terceros)</td>
+                <td data-label="reCAPTCHA">No (SaaS)</td>
+                <td data-label="Turnstile">No (SaaS)</td>
+                <td data-label="ALTCHA">Sí</td>
+                <td data-label="Cap.js">Sí</td>
+                <td class="col-kg" data-label="KeroGuard v1.0">Sí (0 deps en runtime)</td>
               </tr>
               <tr>
-                <td>Hosting compartido Apache / LiteSpeed (sin Docker/Node)</td>
-                <td>N/A</td>
-                <td>N/A</td>
-                <td>Sí</td>
-                <td>No</td>
-                <td class="col-kg">Sí (ZIP FTP y Composer)</td>
+                <td class="col-cap" data-label="Capacidad">Hosting compartido Apache / LiteSpeed (sin Docker/Node)</td>
+                <td data-label="reCAPTCHA">N/A</td>
+                <td data-label="Turnstile">N/A</td>
+                <td data-label="ALTCHA">Sí</td>
+                <td data-label="Cap.js">No</td>
+                <td class="col-kg" data-label="KeroGuard v1.0">Sí (ZIP FTP y Composer)</td>
               </tr>
               <tr>
-                <td>PoW baja varianza + memory-hard real</td>
-                <td>Propietario</td>
-                <td>Propietario</td>
-                <td>Sí</td>
-                <td>k sub-desafíos</td>
-                <td class="col-kg">blake2b_k16 + argon2id_lite</td>
+                <td class="col-cap" data-label="Capacidad">PoW baja varianza + memory-hard real</td>
+                <td data-label="reCAPTCHA">Propietario</td>
+                <td data-label="Turnstile">Propietario</td>
+                <td data-label="ALTCHA">Sí</td>
+                <td data-label="Cap.js">k sub-desafíos</td>
+                <td class="col-kg" data-label="KeroGuard v1.0">blake2b_k16 + argon2id_lite</td>
               </tr>
               <tr>
-                <td>Scoring server-side explicable con reason codes</td>
-                <td>SaaS cerrado</td>
-                <td>SaaS cerrado</td>
-                <td>Solo comercial</td>
-                <td>Parcial</td>
-                <td class="col-kg">Open-source log-odds + CUSUM</td>
+                <td class="col-cap" data-label="Capacidad">Scoring server-side explicable con reason codes</td>
+                <td data-label="reCAPTCHA">SaaS cerrado</td>
+                <td data-label="Turnstile">SaaS cerrado</td>
+                <td data-label="ALTCHA">Solo comercial</td>
+                <td data-label="Cap.js">Parcial</td>
+                <td class="col-kg" data-label="KeroGuard v1.0">Open-source log-odds + CUSUM</td>
               </tr>
               <tr>
-                <td>IETF Web Bot Auth (agentes legítimos firmados)</td>
-                <td>No</td>
-                <td>Ecosistema CF</td>
-                <td>No</td>
-                <td>No</td>
-                <td class="col-kg">Sí (política por acción)</td>
+                <td class="col-cap" data-label="Capacidad">IETF Web Bot Auth (agentes legítimos firmados)</td>
+                <td data-label="reCAPTCHA">No</td>
+                <td data-label="Turnstile">Ecosistema CF</td>
+                <td data-label="ALTCHA">No</td>
+                <td data-label="Cap.js">No</td>
+                <td class="col-kg" data-label="KeroGuard v1.0">Sí (política por acción)</td>
               </tr>
               <tr>
-                <td>Hub multi-tenant + SQLite WAL aislado por sitio</td>
-                <td>N/A</td>
-                <td>N/A</td>
-                <td>Limitado</td>
-                <td>Sí</td>
-                <td class="col-kg">Sí + PASETO v4 y JWKS</td>
+                <td class="col-cap" data-label="Capacidad">Hub multi-tenant + SQLite WAL aislado por sitio</td>
+                <td data-label="reCAPTCHA">N/A</td>
+                <td data-label="Turnstile">N/A</td>
+                <td data-label="ALTCHA">Limitado</td>
+                <td data-label="Cap.js">Sí</td>
+                <td class="col-kg" data-label="KeroGuard v1.0">Sí + PASETO v4 y JWKS</td>
               </tr>
               <tr>
-                <td>WCAG 2.2 AA sin acertijos ni temporizadores</td>
-                <td>Baja</td>
-                <td>Alta</td>
-                <td>Alta</td>
-                <td>Alta</td>
-                <td class="col-kg">0 errores axe-core · 0 bloqueos AT</td>
+                <td class="col-cap" data-label="Capacidad">WCAG 2.2 AA sin acertijos ni temporizadores</td>
+                <td data-label="reCAPTCHA">Baja</td>
+                <td data-label="Turnstile">Alta</td>
+                <td data-label="ALTCHA">Alta</td>
+                <td data-label="Cap.js">Alta</td>
+                <td class="col-kg" data-label="KeroGuard v1.0">0 errores axe-core · 0 bloqueos AT</td>
               </tr>
             </tbody>
           </table>
@@ -391,9 +412,9 @@
 
         <div class="dl-subbar">
           <a href="../downloads/release-checksums-sha256.txt" target="_blank" rel="noopener">Verificar Checksums SHA-256 ↗</a>
-          <span>·</span>
+          <span class="subbar-sep" aria-hidden="true">·</span>
           <a href="https://github.com/webcien/keroguard/tree/v1.0.0" target="_blank" rel="noopener noreferrer">Código fuente v1.0.0 en GitHub ↗</a>
-          <span>·</span>
+          <span class="subbar-sep" aria-hidden="true">·</span>
           <a href="https://github.com/webcien/keroguard/archive/refs/tags/v1.0.0.zip" target="_blank" rel="noopener noreferrer">Monorepo completo (.zip) ↗</a>
         </div>
 
@@ -408,8 +429,8 @@
 
           <div id="panel-ftp" class="tab-panel" role="tabpanel" aria-labelledby="tab-ftp">
             <div class="tab-dl-row">
-              <span>Paquete listo para subir por cPanel, Plesk, DirectAdmin o FTP (sin Composer obligatorio).</span>
-              <a class="btn btn-primary btn-sm" href="../downloads/keroguard-shared-hosting-v1.0.0.zip" download>↓ Descargar keroguard-shared-hosting-v1.0.0.zip</a>
+              <span class="tab-dl-text">Paquete listo (<code>keroguard-shared-hosting-v1.0.0.zip</code>) para subir por cPanel, Plesk, DirectAdmin o FTP sin Composer.</span>
+              <a class="btn btn-primary btn-sm" href="../downloads/keroguard-shared-hosting-v1.0.0.zip" download>↓ Descargar ZIP Hosting (121 KB)</a>
             </div>
             <div class="code-wrap">
               <button type="button" class="copy-btn" data-copy-target="code-ftp">Copiar</button>
@@ -428,8 +449,8 @@ curl -I -H "Accept-Encoding: br" https://verify.tudominio.com/assets/core.&lt;ha
 
           <div id="panel-wp" class="tab-panel" role="tabpanel" aria-labelledby="tab-wp" hidden>
             <div class="tab-dl-row">
-              <span>Sube el archivo directamente en WP Admin → Plugins → Añadir nuevo → Subir plugin (PHP 8.3+).</span>
-              <a class="btn btn-primary btn-sm" href="../downloads/keroguard-wordpress-v1.0.0.zip" download>↓ Descargar keroguard-wordpress-v1.0.0.zip</a>
+              <span class="tab-dl-text">Sube <code>keroguard-wordpress-v1.0.0.zip</code> en WP Admin → Plugins → Añadir nuevo → Subir plugin (PHP 8.3+).</span>
+              <a class="btn btn-primary btn-sm" href="../downloads/keroguard-wordpress-v1.0.0.zip" download>↓ Descargar ZIP WordPress (5.2 KB)</a>
             </div>
             <div class="code-wrap">
               <button type="button" class="copy-btn" data-copy-target="code-wp">Copiar</button>
@@ -523,7 +544,7 @@ const verdict = await siteVerify({
 
   <footer class="site-footer">
     <div class="container footer-grid">
-      <div style="display:flex;align-items:center;gap:0.85rem;flex-wrap:wrap;">
+      <div class="footer-brand">
         <img src="../assets/logo.svg" alt="KeroGuard" width="136" height="30" />
         <span>© 2026 KeroGuard · MIT / Apache-2.0 · keroguard.com</span>
       </div>
