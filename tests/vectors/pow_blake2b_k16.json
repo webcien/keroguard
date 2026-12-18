@@ -1,0 +1,559 @@
+{
+    "warning": "TEST_ONLY_DO_NOT_USE_IN_PROD",
+    "version": 1,
+    "vectors": [
+        {
+            "id": "v01_d1_k1",
+            "salt": "000102030405060708090a0b0c0d0e0f",
+            "cid": "cid_v01",
+            "k": 1,
+            "d": 1,
+            "solutions": [
+                1
+            ],
+            "expected_valid": true
+        },
+        {
+            "id": "v02_d3_k1",
+            "salt": "101112131415161718191a1b1c1d1e1f",
+            "cid": "cid_v02",
+            "k": 1,
+            "d": 3,
+            "solutions": [
+                6
+            ],
+            "expected_valid": true
+        },
+        {
+            "id": "v03_d7_k1",
+            "salt": "202122232425262728292a2b2c2d2e2f",
+            "cid": "cid_v03",
+            "k": 1,
+            "d": 7,
+            "solutions": [
+                7
+            ],
+            "expected_valid": true
+        },
+        {
+            "id": "v04_d8_k1",
+            "salt": "303132333435363738393a3b3c3d3e3f",
+            "cid": "cid_v04",
+            "k": 1,
+            "d": 8,
+            "solutions": [
+                130
+            ],
+            "expected_valid": true
+        },
+        {
+            "id": "v05_d9_k1",
+            "salt": "404142434445464748494a4b4c4d4e4f",
+            "cid": "cid_v05",
+            "k": 1,
+            "d": 9,
+            "solutions": [
+                451
+            ],
+            "expected_valid": true
+        },
+        {
+            "id": "v06_d10_k1",
+            "salt": "505152535455565758595a5b5c5d5e5f",
+            "cid": "cid_v06",
+            "k": 1,
+            "d": 10,
+            "solutions": [
+                691
+            ],
+            "expected_valid": true
+        },
+        {
+            "id": "v07_d12_k1",
+            "salt": "606162636465666768696a6b6c6d6e6f",
+            "cid": "cid_v07",
+            "k": 1,
+            "d": 12,
+            "solutions": [
+                2038
+            ],
+            "expected_valid": true
+        },
+        {
+            "id": "v08_d4_k4",
+            "salt": "707172737475767778797a7b7c7d7e7f",
+            "cid": "cid_v08",
+            "k": 4,
+            "d": 4,
+            "solutions": [
+                0,
+                5,
+                39,
+                3
+            ],
+            "expected_valid": true
+        },
+        {
+            "id": "v09_d8_k4",
+            "salt": "808182838485868788898a8b8c8d8e8f",
+            "cid": "cid_v09",
+            "k": 4,
+            "d": 8,
+            "solutions": [
+                195,
+                688,
+                200,
+                9
+            ],
+            "expected_valid": true
+        },
+        {
+            "id": "v10_d9_k4",
+            "salt": "909192939495969798999a9b9c9d9e9f",
+            "cid": "cid_v10",
+            "k": 4,
+            "d": 9,
+            "solutions": [
+                719,
+                401,
+                1027,
+                1688
+            ],
+            "expected_valid": true
+        },
+        {
+            "id": "v11_d8_k16",
+            "salt": "a0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+            "cid": "cid_v11_k16_std",
+            "k": 16,
+            "d": 8,
+            "solutions": [
+                166,
+                52,
+                218,
+                350,
+                344,
+                123,
+                49,
+                358,
+                351,
+                88,
+                245,
+                239,
+                444,
+                464,
+                165,
+                154
+            ],
+            "expected_valid": true
+        },
+        {
+            "id": "v12_d9_k16",
+            "salt": "b0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+            "cid": "cid_v12_k16_std",
+            "k": 16,
+            "d": 9,
+            "solutions": [
+                301,
+                760,
+                152,
+                273,
+                1312,
+                302,
+                211,
+                1007,
+                485,
+                384,
+                728,
+                1799,
+                66,
+                16,
+                1521,
+                774
+            ],
+            "expected_valid": true
+        },
+        {
+            "id": "v13_d10_k16",
+            "salt": "c0c1c2c3c4c5c6c7c8c9cacbcccdcecf",
+            "cid": "cid_v13_k16_std",
+            "k": 16,
+            "d": 10,
+            "solutions": [
+                152,
+                5,
+                956,
+                1008,
+                43,
+                3144,
+                623,
+                973,
+                826,
+                21,
+                239,
+                331,
+                538,
+                166,
+                2941,
+                1576
+            ],
+            "expected_valid": true
+        },
+        {
+            "id": "v14_d11_k16",
+            "salt": "d0d1d2d3d4d5d6d7d8d9dadbdcdddedf",
+            "cid": "cid_v14_k16_std",
+            "k": 16,
+            "d": 11,
+            "solutions": [
+                5403,
+                4920,
+                2478,
+                1722,
+                3044,
+                249,
+                2663,
+                1081,
+                1415,
+                142,
+                2556,
+                1277,
+                1974,
+                3032,
+                773,
+                320
+            ],
+            "expected_valid": true
+        },
+        {
+            "id": "v15_unicode",
+            "salt": "e0e1e2e3e4e5e6e7e8e9eaebecedeeef",
+            "cid": "cid_café_mx_2026",
+            "k": 4,
+            "d": 8,
+            "solutions": [
+                39,
+                245,
+                24,
+                35
+            ],
+            "expected_valid": true
+        },
+        {
+            "id": "v16_longcid",
+            "salt": "f0f1f2f3f4f5f6f7f8f9fafbfcfdfeff",
+            "cid": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "k": 4,
+            "d": 7,
+            "solutions": [
+                263,
+                102,
+                101,
+                57
+            ],
+            "expected_valid": true
+        },
+        {
+            "id": "v17_zerosalt",
+            "salt": "00000000000000000000000000000000",
+            "cid": "cid_zero_salt",
+            "k": 16,
+            "d": 8,
+            "solutions": [
+                391,
+                329,
+                82,
+                90,
+                61,
+                228,
+                121,
+                40,
+                353,
+                68,
+                98,
+                81,
+                167,
+                326,
+                371,
+                357
+            ],
+            "expected_valid": true
+        },
+        {
+            "id": "v18_ffsalt",
+            "salt": "ffffffffffffffffffffffffffffffff",
+            "cid": "cid_ff_salt",
+            "k": 16,
+            "d": 8,
+            "solutions": [
+                159,
+                60,
+                90,
+                282,
+                43,
+                130,
+                112,
+                104,
+                137,
+                538,
+                322,
+                316,
+                243,
+                358,
+                152,
+                1210
+            ],
+            "expected_valid": true
+        },
+        {
+            "id": "n01_swapped_order",
+            "salt": "a0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+            "cid": "cid_v11_k16_std",
+            "k": 16,
+            "d": 8,
+            "solutions": [
+                52,
+                166,
+                218,
+                350,
+                344,
+                123,
+                49,
+                358,
+                351,
+                88,
+                245,
+                239,
+                444,
+                464,
+                165,
+                154
+            ],
+            "expected_valid": false
+        },
+        {
+            "id": "n02_mutated_nonce",
+            "salt": "a0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+            "cid": "cid_v11_k16_std",
+            "k": 16,
+            "d": 8,
+            "solutions": [
+                166,
+                52,
+                218,
+                350,
+                344,
+                123,
+                49,
+                359,
+                351,
+                88,
+                245,
+                239,
+                444,
+                464,
+                165,
+                154
+            ],
+            "expected_valid": false
+        },
+        {
+            "id": "n03_wrong_salt",
+            "salt": "a0a1a2a3a4a5a6a7a8a9aaabacadae00",
+            "cid": "cid_v11_k16_std",
+            "k": 16,
+            "d": 8,
+            "solutions": [
+                166,
+                52,
+                218,
+                350,
+                344,
+                123,
+                49,
+                358,
+                351,
+                88,
+                245,
+                239,
+                444,
+                464,
+                165,
+                154
+            ],
+            "expected_valid": false
+        },
+        {
+            "id": "n04_wrong_cid",
+            "salt": "a0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+            "cid": "cid_v11_tampered",
+            "k": 16,
+            "d": 8,
+            "solutions": [
+                166,
+                52,
+                218,
+                350,
+                344,
+                123,
+                49,
+                358,
+                351,
+                88,
+                245,
+                239,
+                444,
+                464,
+                165,
+                154
+            ],
+            "expected_valid": false
+        },
+        {
+            "id": "n05_missing_solution",
+            "salt": "a0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+            "cid": "cid_v11_k16_std",
+            "k": 16,
+            "d": 8,
+            "solutions": [
+                166,
+                52,
+                218,
+                350,
+                344,
+                123,
+                49,
+                358,
+                351,
+                88,
+                245,
+                239,
+                444,
+                464,
+                165
+            ],
+            "expected_valid": false
+        },
+        {
+            "id": "n06_extra_solution",
+            "salt": "a0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+            "cid": "cid_v11_k16_std",
+            "k": 16,
+            "d": 8,
+            "solutions": [
+                166,
+                52,
+                218,
+                350,
+                344,
+                123,
+                49,
+                358,
+                351,
+                88,
+                245,
+                239,
+                444,
+                464,
+                165,
+                154,
+                0
+            ],
+            "expected_valid": false
+        },
+        {
+            "id": "n07_duplicate_sub0",
+            "salt": "a0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+            "cid": "cid_v11_k16_std",
+            "k": 16,
+            "d": 8,
+            "solutions": [
+                166,
+                166,
+                166,
+                166,
+                166,
+                166,
+                166,
+                166,
+                166,
+                166,
+                166,
+                166,
+                166,
+                166,
+                166,
+                166
+            ],
+            "expected_valid": false
+        },
+        {
+            "id": "n08_higher_difficulty",
+            "salt": "a0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+            "cid": "cid_v11_k16_std",
+            "k": 16,
+            "d": 16,
+            "solutions": [
+                166,
+                52,
+                218,
+                350,
+                344,
+                123,
+                49,
+                358,
+                351,
+                88,
+                245,
+                239,
+                444,
+                464,
+                165,
+                154
+            ],
+            "expected_valid": false
+        },
+        {
+            "id": "n09_empty_solutions",
+            "salt": "a0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+            "cid": "cid_v11_k16_std",
+            "k": 16,
+            "d": 8,
+            "solutions": [],
+            "expected_valid": false
+        },
+        {
+            "id": "n10_bad_salt_len",
+            "salt": "abcd",
+            "cid": "cid_v11_k16_std",
+            "k": 1,
+            "d": 1,
+            "solutions": [
+                0
+            ],
+            "expected_valid": false
+        },
+        {
+            "id": "n11_empty_cid",
+            "salt": "a0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+            "cid": "",
+            "k": 1,
+            "d": 1,
+            "solutions": [
+                0
+            ],
+            "expected_valid": false
+        },
+        {
+            "id": "n12_d_zero_invalid",
+            "salt": "a0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+            "cid": "cid_v11_k16_std",
+            "k": 1,
+            "d": 0,
+            "solutions": [
+                0
+            ],
+            "expected_valid": false
+        }
+    ]
+}

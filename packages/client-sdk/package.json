@@ -1,0 +1,26 @@
+{
+  "name": "@keroguard/client-sdk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "KeroGuard zero-dependency browser SDK and accessible <kero-guard> loader (TS 7.x -> ES2022 + ES2026 feature detection)",
+  "homepage": "https://keroguard.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/webcien/keroguard.git"
+  },
+  "license": "MIT OR Apache-2.0",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "node ../../scripts/build-sdk.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "binaryen": "^132.0.0",
+    "jsdom": "^31.3.0",
+    "rolldown": "^1.5.1",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

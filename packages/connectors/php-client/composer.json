@@ -1,0 +1,32 @@
+{
+    "name": "keroguard/php-client",
+    "description": "Lightweight KeroGuard /kg/siteverify HTTP connector compatible with PHP 8.3+",
+    "homepage": "https://keroguard.com",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.3",
+        "ext-json": "*"
+    },
+    "require-dev": {
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "KeroGuard\\Client\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "KeroGuard\\Client\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "analyse": "phpstan analyse --configuration=phpstan.neon",
+        "test": "phpunit --configuration=phpunit.xml.dist"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

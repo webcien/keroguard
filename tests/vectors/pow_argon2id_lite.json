@@ -1,0 +1,149 @@
+{
+    "warning": "TEST_ONLY_DO_NOT_USE_IN_PROD",
+    "version": 1,
+    "vectors": [
+        {
+            "id": "a01_m1024_d1",
+            "salt": "11111111111111111111111111111111",
+            "cid": "cid_a01",
+            "m_kib": 1024,
+            "t": 1,
+            "d": 1,
+            "nonce": 0,
+            "expected_hash_hex": "0a8194fc008c557cc58368258aedb33cdbdc9d8a2f63f49b0242e0963db7243e",
+            "expected_valid": true
+        },
+        {
+            "id": "a02_m1024_d2",
+            "salt": "22222222222222222222222222222222",
+            "cid": "cid_a02",
+            "m_kib": 1024,
+            "t": 1,
+            "d": 2,
+            "nonce": 4,
+            "expected_hash_hex": "1965a306984321267ff86e0e16d17c743dfd2c9244f77da415bf30d7e434aeec",
+            "expected_valid": true
+        },
+        {
+            "id": "a03_m1024_d4",
+            "salt": "33333333333333333333333333333333",
+            "cid": "cid_a03",
+            "m_kib": 1024,
+            "t": 1,
+            "d": 4,
+            "nonce": 10,
+            "expected_hash_hex": "053d37d57cbe3d6eddf05e6f9b57a5575ff25262d30a97465cb351567f2c4a2b",
+            "expected_valid": true
+        },
+        {
+            "id": "a04_m1024_d5",
+            "salt": "44444444444444444444444444444444",
+            "cid": "cid_a04",
+            "m_kib": 1024,
+            "t": 1,
+            "d": 5,
+            "nonce": 13,
+            "expected_hash_hex": "046bacfd18f5478e38817a1ccbd186be2c1d7857699a5539fb91d3e419cc6fcb",
+            "expected_valid": true
+        },
+        {
+            "id": "a05_m2048_d3",
+            "salt": "55555555555555555555555555555555",
+            "cid": "cid_a05_2mib",
+            "m_kib": 2048,
+            "t": 1,
+            "d": 3,
+            "nonce": 6,
+            "expected_hash_hex": "1c252a1bf77542cc358f5bc4a9b316a6cb458adcf1ff4d869391a4e25450b478",
+            "expected_valid": true
+        },
+        {
+            "id": "a06_m2048_d4",
+            "salt": "66666666666666666666666666666666",
+            "cid": "cid_a06_2mib",
+            "m_kib": 2048,
+            "t": 1,
+            "d": 4,
+            "nonce": 10,
+            "expected_hash_hex": "07bbfe5fa5b4d2da7fafc7e0e67972daa0b14b506cdb5896c4ce80ef45b2a25f",
+            "expected_valid": true
+        },
+        {
+            "id": "a07_m1024_uni",
+            "salt": "77777777777777777777777777777777",
+            "cid": "cid_señal_a07",
+            "m_kib": 1024,
+            "t": 1,
+            "d": 3,
+            "nonce": 0,
+            "expected_hash_hex": "1ec2dec39d8597aef02ffa94852ab9f9dacbf085591868a4de6e1078ea961421",
+            "expected_valid": true
+        },
+        {
+            "id": "a08_m1024_d3",
+            "salt": "88888888888888888888888888888888",
+            "cid": "cid_a08",
+            "m_kib": 1024,
+            "t": 1,
+            "d": 3,
+            "nonce": 0,
+            "expected_hash_hex": "08bd1ac0163b118085f6aa3e37a9c855c3c23fce6c85dfb7d3bf6f1aa3c443c8",
+            "expected_valid": true
+        },
+        {
+            "id": "an01_wrong_nonce",
+            "salt": "44444444444444444444444444444444",
+            "cid": "cid_a04",
+            "m_kib": 1024,
+            "t": 1,
+            "d": 5,
+            "nonce": 10013,
+            "expected_hash_hex": null,
+            "expected_valid": false
+        },
+        {
+            "id": "an02_wrong_salt",
+            "salt": "44444444444444444444444444444400",
+            "cid": "cid_a04",
+            "m_kib": 1024,
+            "t": 1,
+            "d": 5,
+            "nonce": 13,
+            "expected_hash_hex": null,
+            "expected_valid": false
+        },
+        {
+            "id": "an03_mem_too_low",
+            "salt": "44444444444444444444444444444444",
+            "cid": "cid_a04",
+            "m_kib": 512,
+            "t": 1,
+            "d": 5,
+            "nonce": 13,
+            "expected_hash_hex": null,
+            "expected_valid": false
+        },
+        {
+            "id": "an04_iter_invalid",
+            "salt": "44444444444444444444444444444444",
+            "cid": "cid_a04",
+            "m_kib": 1024,
+            "t": 2,
+            "d": 5,
+            "nonce": 13,
+            "expected_hash_hex": null,
+            "expected_valid": false
+        },
+        {
+            "id": "an05_d_too_high",
+            "salt": "44444444444444444444444444444444",
+            "cid": "cid_a04",
+            "m_kib": 1024,
+            "t": 1,
+            "d": 16,
+            "nonce": 13,
+            "expected_hash_hex": null,
+            "expected_valid": false
+        }
+    ]
+}

@@ -1,0 +1,84 @@
+# =====================================================================
+# KeroGuard v2.0 - Configuración Apache 2.4 / LiteSpeed (Shared Hosting)
+# Copia sincronizada con deploy/apache/.htaccess para Laragon VirtualHost
+# =====================================================================
+
+Options -Indexes
+
+# 1. Tipos MIME estándar (RFC 9239 para JS y streaming para WASM)
+AddType application/wasm .wasm
+AddType text/javascript .js .mjs
+
+# 2. Enrutamiento limpio (Front Controller) y negociación Brotli / Gzip
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Reenviar cabecera Authorization hacia PHP-FPM / CGI / FCGID en hostings compartidos
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Evitar doble compresión por mod_deflate en archivos ya comprimidos
+    RewriteRule \.(br|gz)$ - [E=no-gzip:1]
+
+    # Servir activos precompilados Brotli (.br)
+    RewriteCond %{HTTP:Accept-Encoding} br
+    RewriteCond %{REQUEST_FILENAME}\.br -f
+    RewriteRule ^(.+\.(wasm|js))$ $1.br [QSA,L,E=no-gzip:1]
+
+    # Fallback a activos precompilados Gzip (.gz)
+    RewriteCond %{HTTP:Accept-Encoding} gzip
+    RewriteCond %{REQUEST_FILENAME}\.gz -f
+    RewriteRule ^(.+\.(wasm|js))$ $1.gz [QSA,L,E=no-gzip:1]
+
+    # Front Controller para todos los endpoints dinámicos (/kg/*)
+    # Las cabeceras Cache-Control, CORS dinámico y OPTIONS se emiten en PHP 8.6
+    RewriteRule ^kg/(challenge|verify|siteverify|public-key|health)$ kg/index.php?r=$1 [QSA,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    # Content-Encoding y tipos exactos para variantes comprimidas
+    <FilesMatch "\.wasm\.br$">
+        ForceType application/wasm
+        Header set Content-Encoding br
+    </FilesMatch>
+    <FilesMatch "\.wasm\.gz$">
+        ForceType application/wasm
+        Header set Content-Encoding gzip
+    </FilesMatch>
+    <FilesMatch "\.js\.br$">
+        ForceType text/javascript
+        Header set Content-Encoding br
+    </FilesMatch>
+    <FilesMatch "\.js\.gz$">
+        ForceType text/javascript
+        Header set Content-Encoding gzip
+    </FilesMatch>
+
+    # Vary: Accept-Encoding obligatorio en TODAS las respuestas (comprimidas y sin comprimir)
+    <FilesMatch "\.(wasm|js)(\.br|\.gz)?$">
+        Header append Vary Accept-Encoding
+        Header set X-Content-Type-Options "nosniff"
+        Header set Access-Control-Allow-Origin "*"
+        Header set Cross-Origin-Resource-Policy "cross-origin"
+    </FilesMatch>
+
+    # Loader estable SIN hash: caché corta (5 min) para propagar actualizaciones rápido
+    <FilesMatch "^keroguard\.min\.js(\.br|\.gz)?$">
+        Header set Cache-Control "public, max-age=300, stale-while-revalidate=60"
+    </FilesMatch>
+
+    # Activos versionados CON hash (ej. core.3f9a1c8e.wasm, sdk.9b2e4d10.js): caché inmutable 1 año
+    <FilesMatch "\.[0-9a-f]{8}\.(wasm|js)(\.br|\.gz)?$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+</IfModule>
+
+# 3. Segunda línea de defensa contra acceso directo a archivos sensibles
+<FilesMatch "\.(sqlite|sqlite3|sqlite-wal|sqlite-shm|db|key|pem|env|lock)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Deny from all
+    </IfModule>
+</FilesMatch>

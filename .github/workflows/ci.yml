@@ -1,0 +1,89 @@
+name: KeroGuard CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  rust-wasm:
+    name: Rust Core WASM (<= 20 KB br)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+          components: rustfmt, clippy
+      - name: Install wasm-opt (Binaryen)
+        run: sudo apt-get update && sudo apt-get install -y binaryen
+      - name: Format, clippy, and unit tests
+        working-directory: packages/core-wasm
+        run: |
+          cargo fmt --check
+          cargo clippy --all-targets -- -D warnings
+          cargo test
+      - name: Build, optimize (-Oz --converge), and check Brotli budget
+        run: node scripts/build-wasm.mjs
+
+  client-sdk:
+    name: Client SDK TS 7.x -> ES2022 (<= 10 KB br)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install devDependencies
+        working-directory: packages/client-sdk
+        run: npm install
+      - name: Typecheck (TS 7.x), test, and build with budget check
+        working-directory: packages/client-sdk
+        run: |
+          npm run typecheck
+          npm test
+          npm run build
+
+  server-php-86:
+    name: Core Server PHP 8.6 (PHPStan max + PHPUnit 12)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.6'
+          extensions: sodium, json, pdo_sqlite, sqlite3
+          coverage: none
+      - name: Install Composer dependencies
+        working-directory: packages/server-php
+        run: composer install --no-interaction --prefer-dist
+      - name: Static analysis (PHPStan max) and tests (PHPUnit)
+        working-directory: packages/server-php
+        run: |
+          composer analyse
+          composer test
+
+  connectors-php-matrix:
+    name: Connectors PHP ${{ matrix.php }} + setup-check.php
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.3', '8.4', '8.5', '8.6']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: json
+          coverage: none
+      - name: Lint setup-check.php for backward compatibility
+        run: php -l deploy/setup-check.php
+      - name: Install Connector dependencies
+        working-directory: packages/connectors/php-client
+        run: composer install --no-interaction --prefer-dist
+      - name: Run PHPStan (phpVersion 80300) and PHPUnit
+        working-directory: packages/connectors/php-client
+        run: |
+          composer analyse
+          composer test

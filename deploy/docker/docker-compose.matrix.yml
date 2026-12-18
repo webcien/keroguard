@@ -1,0 +1,38 @@
+# Matriz de Entornos de Prueba KeroGuard (Apache 2.4 + PHP-FPM & OpenLiteSpeed + LSAPI)
+# Uso: docker compose -f deploy/docker/docker-compose.matrix.yml up -d
+
+services:
+  php-fpm:
+    image: php:8.6-fpm-alpine
+    volumes:
+      - ../../:/var/www/keroguard:ro
+    environment:
+      KEROGUARD_ADMIN_KEY: "dev-matrix-admin-key"
+
+  apache:
+    image: httpd:2.4-alpine
+    ports:
+      - "8081:80"
+    depends_on:
+      - php-fpm
+    volumes:
+      - ../../public:/usr/local/apache2/htdocs:ro
+      - ./apache/httpd-vhosts.conf:/usr/local/apache2/conf/extra/keroguard.conf:ro
+    command: >
+      sh -c "
+        sed -i 's/#LoadModule rewrite_module/LoadModule rewrite_module/' /usr/local/apache2/conf/httpd.conf &&
+        sed -i 's/#LoadModule proxy_module/LoadModule proxy_module/' /usr/local/apache2/conf/httpd.conf &&
+        sed -i 's/#LoadModule proxy_fcgi_module/LoadModule proxy_fcgi_module/' /usr/local/apache2/conf/httpd.conf &&
+        echo 'Include conf/extra/keroguard.conf' >> /usr/local/apache2/conf/httpd.conf &&
+        httpd-foreground
+      "
+
+  openlitespeed:
+    image: litespeedtech/openlitespeed:latest
+    ports:
+      - "8082:8088"
+    volumes:
+      - ../../public:/usr/local/lsws/Example/html:ro
+      - ../../packages/server-php:/usr/local/lsws/Example/packages/server-php:ro
+    environment:
+      KEROGUARD_ADMIN_KEY: "dev-matrix-admin-key"

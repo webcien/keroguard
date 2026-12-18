@@ -1,0 +1,19 @@
+[package]
+name = "keroguard-core"
+version = "1.0.0"
+edition = "2024"
+description = "KeroGuard WebAssembly PoW solver and delta+varint event codec (no threads, no COOP/COEP)"
+homepage = "https://keroguard.com"
+repository = "https://github.com/webcien/keroguard"
+license = "MIT OR Apache-2.0"
+
+[lib]
+name = "keroguard_core"
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = "debuginfo"

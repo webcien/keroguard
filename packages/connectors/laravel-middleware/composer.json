@@ -1,0 +1,41 @@
+{
+    "name": "keroguard/laravel-middleware",
+    "description": "KeroGuard middleware for Laravel / Symfony / PSR-15 compatible with PHP 8.3+",
+    "homepage": "https://keroguard.com",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.3",
+        "ext-json": "*",
+        "keroguard/php-client": "@dev"
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../php-client"
+        }
+    ],
+    "require-dev": {
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "KeroGuard\\Middleware\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "KeroGuard\\Middleware\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "analyse": "phpstan analyse --configuration=phpstan.neon",
+        "test": "phpunit --configuration=phpunit.xml.dist"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

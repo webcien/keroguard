@@ -1,0 +1,28 @@
+# Dependencies & build artifacts
+/packages/server-php/vendor/
+/packages/connectors/php-client/vendor/
+/packages/connectors/laravel-middleware/vendor/
+/packages/client-sdk/node_modules/
+/packages/client-sdk/dist/
+/packages/core-wasm/target/
+/packages/core-wasm/dist/
+/public/assets/
+/deploy/shared-hosting-bundle/dist/
+
+# Sensitive local runtime data (must live outside webroot in production)
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.key
+*.pem
+.env
+setup-check.lock
+keroguard-data/
+
+# OS, caches & IDE
+.phpunit.result.cache
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

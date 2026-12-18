@@ -1,0 +1,36 @@
+{
+    "name": "keroguard/server-php",
+    "description": "KeroGuard core anti-bot/human verification engine and multi-tenant Hub for PHP 8.6+ shared hosting (zero runtime dependencies)",
+    "homepage": "https://keroguard.com",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.6",
+        "ext-json": "*",
+        "ext-sodium": "*"
+    },
+    "suggest": {
+        "ext-pdo_sqlite": "Recommended primary anti-replay store (SQLite WAL per tenant)"
+    },
+    "require-dev": {
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "KeroGuard\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "KeroGuard\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "analyse": "phpstan analyse --configuration=phpstan.neon",
+        "test": "phpunit --configuration=phpunit.xml.dist"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
