@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="KeroGuard Emblem">
+  <defs>
+    <linearGradient id="kg-grad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="55%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="kg-bg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0E1B2A"/>
+      <stop offset="100%" stop-color="#070B12"/>
+    </linearGradient>
+  </defs>
+  <!-- Hexagonal Architectural Shield -->
+  <path d="M32 4L55 15.5V34.5C55 47.4 45.2 56.2 32 60C18.8 56.2 9 47.4 9 34.5V15.5L32 4Z" fill="url(#kg-bg)" stroke="url(#kg-grad)" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Inner Kerckhoffs Open Arch & K-Prism -->
+  <path d="M23 45V21" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round"/>
+  <path d="M41 21L26.5 33L42 45" stroke="url(#kg-grad)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="42" cy="21" r="3" fill="#38BDF8"/>
+</svg>

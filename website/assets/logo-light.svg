@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 52" fill="none" role="img" aria-label="KeroGuard">
+  <defs>
+    <linearGradient id="kg-gl" x1="4" y1="4" x2="46" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(2, 2) scale(0.75)">
+    <path d="M32 4L55 15.5V34.5C55 47.4 45.2 56.2 32 60C18.8 56.2 9 47.4 9 34.5V15.5L32 4Z" fill="#F8FAFC" stroke="url(#kg-gl)" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M23 45V21" stroke="#0F172A" stroke-width="4.2" stroke-linecap="round"/>
+    <path d="M41 21L26.5 33L42 45" stroke="url(#kg-gl)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="42" cy="21" r="3" fill="#0284C7"/>
+  </g>
+  <text x="60" y="34" fill="#0F172A" font-family="'Space Grotesk', system-ui, -apple-system, sans-serif" font-size="26" font-weight="700" letter-spacing="-0.8">Kero<tspan fill="#059669">Guard</tspan></text>
+</svg>

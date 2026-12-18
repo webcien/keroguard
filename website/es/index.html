@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KeroGuard — Verificación Autoalojada de Humanos y Agentes de IA para Apache, LiteSpeed y PHP 8.6</title>
+  <meta name="description" content="Alternativa open-source 100% autoalojada a reCAPTCHA. Corre en hostings compartidos (Apache/LiteSpeed + PHP 8.6), protege WordPress y Laravel (PHP 8.3+), accesible WCAG 2.2 AA y sin rastreo de terceros." />
+  <link rel="canonical" href="https://keroguard.com/es/" />
+  <link rel="alternate" hreflang="en" href="https://keroguard.com/" />
+  <link rel="alternate" hreflang="es" href="https://keroguard.com/es/" />
+  <link rel="alternate" hreflang="x-default" href="https://keroguard.com/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="KeroGuard" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:url" content="https://keroguard.com/es/" />
+  <meta property="og:title" content="KeroGuard — Frena bots y agentes de IA. Nunca castigues a los humanos." />
+  <meta property="og:description" content="Verificación autoalojada y accesible (WCAG 2.2 AA) de humanos y agentes firmados para hosting compartido. 10.3 KB Rust WASM, 7.5 KB SDK, 0.031 ms en PHP 8.6." />
+  <meta property="og:image" content="https://keroguard.com/assets/og-banner.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="KeroGuard — Verificación Autoalojada de Humanos y Agentes de IA" />
+  <meta name="twitter:description" content="Protección drop-in para Apache/LiteSpeed + PHP 8.6 con plugin WordPress PHP 8.3+, PASETO v4, IETF Web Bot Auth y accesibilidad WCAG 2.2 AA." />
+  <meta name="twitter:image" content="https://keroguard.com/assets/og-banner.jpg" />
+
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/styles.css" />
+  <script src="../assets/lang-router.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "KeroGuard",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Linux, Windows, Apache 2.4, LiteSpeed",
+    "softwareVersion": "1.0.0",
+    "license": "https://opensource.org/licenses/MIT",
+    "url": "https://keroguard.com/es/",
+    "codeRepository": "https://github.com/webcien/keroguard",
+    "description": "Alternativa 100% autoalojada, privada y accesible (WCAG 2.2 AA) a reCAPTCHA diseñada para hosting compartido PHP 8.6, Rust WebAssembly y TypeScript."
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Ir al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="./" aria-label="Inicio de KeroGuard">
+        <img src="../assets/logo.svg" alt="KeroGuard" width="166" height="36" />
+      </a>
+
+      <nav aria-label="Navegación principal">
+        <ul class="nav-links">
+          <li><a href="#arquitectura">Arquitectura</a></li>
+          <li><a href="#como-funciona">Cómo funciona</a></li>
+          <li><a href="#comparativa">Comparativa</a></li>
+          <li><a href="#despliegue">Despliegue 5 min</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="navigation" aria-label="Selector de idioma">
+          <a href="../?lang=en" data-lang-pick="en" hreflang="en">EN</a>
+          <a href="./" aria-current="page" data-lang-pick="es" hreflang="es">ES</a>
+        </div>
+        <a class="btn btn-primary btn-sm" href="https://github.com/webcien/keroguard/releases" rel="noopener">v1.0.0</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>v1.0.0 Open Source · Apache / LiteSpeed + PHP 8.6</span>
+          </div>
+          <h1>Frena bots y agentes de IA.<br /><span class="gradient-text">Nunca castigues a los humanos.</span></h1>
+          <p class="hero-lead">
+            <strong>KeroGuard</strong> es la alternativa 100% autoalojada a reCAPTCHA pensada para hostings compartidos reales.
+            Sin cuadrículas de semáforos, sin cookies de rastreo de terceros y sin exigir Docker ni Redis:
+            prueba de trabajo honesta en WebAssembly, puntuación explicable en servidor, accesibilidad WCAG 2.2 AA y soporte nativo para
+            <strong>IETF Web Bot Auth</strong>.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#despliegue">Instalar en 5 minutos</a>
+            <a class="btn btn-secondary" href="https://github.com/webcien/keroguard" rel="noopener">Ver en GitHub</a>
+          </div>
+
+          <div class="hero-trust" aria-label="Garantías técnicas clave">
+            <span>✓ 0 dependencias en runtime</span>
+            <span>✓ WordPress y Laravel PHP 8.3+</span>
+            <span>✓ RGPD / ePrivacy / LFPDPPP</span>
+            <span>✓ MIT / Apache-2.0</span>
+          </div>
+        </div>
+
+        <aside class="sim-card" aria-label="Simulador interactivo del protocolo KeroGuard">
+          <div class="sim-top">
+            <span class="sim-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span>&lt;kero-guard&gt; · Simulador Cero Oráculos</span>
+          </div>
+          <div class="sim-body">
+            <div class="sim-modes" role="group" aria-label="Selecciona un escenario de tráfico">
+              <button type="button" class="sim-mode-btn" data-sim-mode="human" aria-pressed="true">1. Visitante Humano</button>
+              <button type="button" class="sim-mode-btn" data-sim-mode="accessible" aria-pressed="false">2. Tecnología de Apoyo (WCAG)</button>
+              <button type="button" class="sim-mode-btn" data-sim-mode="stepup" aria-pressed="false">3. Step-Up Zona Gris</button>
+              <button type="button" class="sim-mode-btn" data-sim-mode="agent" aria-pressed="false">4. Agente IA Firmado</button>
+              <button type="button" class="sim-mode-btn" data-sim-mode="bot" aria-pressed="false" style="grid-column: 1 / -1;">5. Bot Headless (Observa la Respuesta Sin Oráculo)</button>
+            </div>
+
+            <div class="widget-preview" role="region" aria-label="Vista previa del widget">
+              <div class="wp-row">
+                <div class="wp-status" role="status" aria-live="polite">
+                  <span id="sim-indicator" class="wp-indicator" aria-hidden="true"></span>
+                  <span id="sim-status">Verificado de forma segura (blake2b_k16 · 84 ms)</span>
+                </div>
+                <span id="sim-badge" class="wp-badge">HUMAN</span>
+              </div>
+              <div class="wp-bar" aria-hidden="true"><div id="sim-bar" class="wp-bar-fill"></div></div>
+              <div id="sim-slots" class="wp-interactive"></div>
+            </div>
+
+            <div class="json-split">
+              <div class="json-pane">
+                <div class="json-label"><span>Navegador /kg/verify</span><span class="tag-safe">OPACO</span></div>
+                <pre id="sim-verify-json"></pre>
+              </div>
+              <div class="json-pane">
+                <div class="json-label"><span>Servidor /kg/siteverify</span><span class="tag-srv">VERDAD</span></div>
+                <pre id="sim-siteverify-json"></pre>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="metrics-band" aria-label="Presupuestos medidos de rendimiento v1.0.0">
+      <div class="container metrics-grid">
+        <div>
+          <div class="metric-val">10.3 KB</div>
+          <div class="metric-lbl">Rust WASM (Brotli)</div>
+        </div>
+        <div>
+          <div class="metric-val">7.5 KB</div>
+          <div class="metric-lbl">SDK Cliente Total (Br)</div>
+        </div>
+        <div>
+          <div class="metric-val">0.031 ms</div>
+          <div class="metric-lbl">PoW PHP 8.6 p95</div>
+        </div>
+        <div>
+          <div class="metric-val">1.38 ms</div>
+          <div class="metric-lbl">Pipeline 400 eventos p95</div>
+        </div>
+        <div>
+          <div class="metric-val">0</div>
+          <div class="metric-lbl">Violaciones WCAG 2.2 AA</div>
+        </div>
+        <div>
+          <div class="metric-val">0</div>
+          <div class="metric-lbl">Llamadas a Terceros</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="arquitectura" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Arquitectura bajo el Principio de Kerckhoffs</div>
+          <h2>Diseñado para hostings compartidos reales. Preparado para amenazas de 2026.</h2>
+          <p class="section-desc">
+            La seguridad nunca depende de ocultar el JavaScript. El navegador es solo sensor y pagador; PHP 8.6 en tu servidor es el único juez.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">01</div>
+            <h3>Cero Oráculos y PASETO v4</h3>
+            <p>
+              <code>/kg/verify</code> jamás expone <code>deny</code>, <code>honeypot</code> ni puntuaciones al navegador.
+              El dictamen viaja cifrado en <strong>PASETO v4.local</strong> (XChaCha20) o firmado en <strong>v4.public</strong> (Ed25519 JWKS) vinculado a <code>site_id</code>, <code>origin</code>, <code>action</code> y <code>form_hash</code>.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">02</div>
+            <h3>PoW Honesto de Doble Perfil</h3>
+            <p>
+              Rust WASM monohilo dentro de un Blob Web Worker (sin cabeceras <code>COOP</code>/<code>COEP</code>).
+              Perfil estándar <strong>blake2b_k16</strong> (16 sub-desafíos de baja varianza) y <strong>argon2id_lite</strong> (*memory-hard* real con 1–4 MiB frescos por intento) bajo ataque sostenido.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">03</div>
+            <h3>Log-Odds Explicable + CUSUM</h3>
+            <p>
+              Adiós a las cajas negras. PHP 8.6 decodifica una traza cuantizada delta+varint de 1–3 KB (sin teclas, texto ni coordenadas absolutas), valida coherencia cruzada y cambios de régimen <strong>CUSUM</strong> frente a agentes IA, generando <code>reason_codes</code> auditables.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">04</div>
+            <h3>WCAG 2.2 AA sin Barreras</h3>
+            <p>
+              Lectores de pantalla, teclado puro, control por voz y gestores de contraseñas <strong>jamás bloquean solos</strong>.
+              En zona gris siempre existe el <strong>Camino de Costo Accesible</strong> sin ventanas temporales y alternativas de un solo puntero sin arrastre (WCAG 2.2.1, 2.5.7, 3.3.8).
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">05</div>
+            <h3>Hub Multi-Tenant y CGNAT-Safe</h3>
+            <p>
+              Protege decenas de sitios WordPress (PHP 8.3+), Laravel, Node.js o Python desde un único Hub en PHP 8.6.
+              Cada tenant usa su propio <strong>SQLite WAL</strong> (con fallback DELETE y <code>flock()</code>) y claves KDF aisladas. Las subredes se <strong>seudonimizan</strong> con sal diaria y nunca se bloquea duro por <code>/24</code>.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">06</div>
+            <h3>IETF Web Bot Auth Nativo</h3>
+            <p>
+              No toda automatización es hostil. KeroGuard verifica firmas criptográficas <strong>RFC 9421 HTTP Message Signatures</strong> (Ed25519) contra tus claves autorizadas para permitir agentes legítimos en búsquedas mientras exige humanos en login o pagos.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="como-funciona" class="section" style="padding-top: 1rem;">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Protocolo v1 · Orden Barato → Caro</div>
+          <h2>Cuatro pasos deterministas del desafío al veredicto.</h2>
+        </div>
+
+        <div class="flow-grid">
+          <div class="step-card">
+            <div class="step-num">PASO 01 · SIN ESTADO</div>
+            <h3>POST /kg/challenge</h3>
+            <p>Cero escrituras en SQLite. Valida <code>siteId</code> y <code>Origin</code> con <code>Uri\WhatWg\Url</code>, ajusta dificultad PoW con <code>clamp()</code> y firma con MAC BLAKE2b con clave.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">PASO 02 · WEB WORKER</div>
+            <h3>Resolver y Cuantizar</h3>
+            <p>Mientras el usuario llena el formulario, el Blob Web Worker resuelve el PoW en ~80–300 ms (0 ms de bloqueo UI) y codifica deltas cuantizados sin texto ni PII.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">PASO 03 · ANTI-REPLAY ATÓMICO</div>
+            <h3>POST /kg/verify</h3>
+            <p>Valida estrictamente ≤16 KB → JSON → Origin → MAC/TTL → PoW → un único <code>INSERT</code> atómico → scoring, y devuelve un token PASETO v4 completamente opaco.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">PASO 04 · VERDAD EN SERVIDOR</div>
+            <h3>/kg/siteverify o JWKS</h3>
+            <p>Tu backend valida el token y el <code>form_hash</code> (frenando *token relay*) vía <code>/kg/siteverify</code> o Ed25519 offline, y decide <code>allow</code>, <code>honeypot</code> o <code>deny</code>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="comparativa" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Comparativa Objetiva</div>
+          <h2>Cómo se posiciona KeroGuard v1.0 en 2026.</h2>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Capacidad</th>
+                <th>reCAPTCHA</th>
+                <th>Turnstile</th>
+                <th>ALTCHA</th>
+                <th>Cap.js</th>
+                <th class="col-kg">KeroGuard v1.0</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>100% autoalojado (0 llamadas a terceros)</td>
+                <td>No (SaaS)</td>
+                <td>No (SaaS)</td>
+                <td>Sí</td>
+                <td>Sí</td>
+                <td class="col-kg">Sí (0 deps en runtime)</td>
+              </tr>
+              <tr>
+                <td>Hosting compartido Apache / LiteSpeed (sin Docker/Node)</td>
+                <td>N/A</td>
+                <td>N/A</td>
+                <td>Sí</td>
+                <td>No</td>
+                <td class="col-kg">Sí (ZIP FTP y Composer)</td>
+              </tr>
+              <tr>
+                <td>PoW baja varianza + memory-hard real</td>
+                <td>Propietario</td>
+                <td>Propietario</td>
+                <td>Sí</td>
+                <td>k sub-desafíos</td>
+                <td class="col-kg">blake2b_k16 + argon2id_lite</td>
+              </tr>
+              <tr>
+                <td>Scoring server-side explicable con reason codes</td>
+                <td>SaaS cerrado</td>
+                <td>SaaS cerrado</td>
+                <td>Solo comercial</td>
+                <td>Parcial</td>
+                <td class="col-kg">Open-source log-odds + CUSUM</td>
+              </tr>
+              <tr>
+                <td>IETF Web Bot Auth (agentes legítimos firmados)</td>
+                <td>No</td>
+                <td>Ecosistema CF</td>
+                <td>No</td>
+                <td>No</td>
+                <td class="col-kg">Sí (política por acción)</td>
+              </tr>
+              <tr>
+                <td>Hub multi-tenant + SQLite WAL aislado por sitio</td>
+                <td>N/A</td>
+                <td>N/A</td>
+                <td>Limitado</td>
+                <td>Sí</td>
+                <td class="col-kg">Sí + PASETO v4 y JWKS</td>
+              </tr>
+              <tr>
+                <td>WCAG 2.2 AA sin acertijos ni temporizadores</td>
+                <td>Baja</td>
+                <td>Alta</td>
+                <td>Alta</td>
+                <td>Alta</td>
+                <td class="col-kg">0 errores axe-core · 0 bloqueos AT</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="despliegue" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Adopción en 5 Minutos en Hosting Compartido</div>
+          <h2>Sube, activa y calibra en Modo Sombra sin afectar usuarios reales.</h2>
+          <p class="section-desc">
+            Cada sitio nuevo inicia en <strong>Modo Monitor</strong> para auditar distribuciones reales por subgrupo y <code>reason_codes</code> durante 7–14 días antes de activar bloqueos.
+          </p>
+        </div>
+
+        <div class="deploy-box">
+          <div class="tab-bar" role="tablist" aria-label="Métodos de despliegue">
+            <button type="button" class="tab-btn" role="tab" id="tab-ftp" aria-selected="true" aria-controls="panel-ftp">cPanel / ZIP FTP</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-wp" aria-selected="false" aria-controls="panel-wp" tabindex="-1">WordPress (PHP 8.3+)</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-php" aria-selected="false" aria-controls="panel-php" tabindex="-1">PHP / Composer</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-laravel" aria-selected="false" aria-controls="panel-laravel" tabindex="-1">Laravel / PSR-15</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-node" aria-selected="false" aria-controls="panel-node" tabindex="-1">Node.js / Python</button>
+          </div>
+
+          <div id="panel-ftp" class="tab-panel" role="tabpanel" aria-labelledby="tab-ftp">
+            <button type="button" class="copy-btn" data-copy-target="code-ftp">Copiar</button>
+            <pre><code id="code-ftp"># 1. Sube keroguard-shared-hosting-v1.0.0.zip a la raíz de tu cuenta:
+/home/usuario/keroguard-core/   # Núcleo PHP 8.6 + autoloader PSR-4 sin Composer (FUERA de public_html)
+/home/usuario/keroguard-data/   # master.key (0600) + SQLite WAL por tenant (FUERA de public_html)
+/home/usuario/public_html/      # .htaccess + kg/index.php + assets/*.br/.gz + setup-check.php
+
+# 2. Valida PHP 8.6, sodium, pdo_sqlite y flock() multi-proceso (se auto-bloquea con .lock):
+https://verify.tudominio.com/setup-check.php?token=TU_SETUP_TOKEN
+
+# 3. Comprueba cabeceras Brotli de streaming WASM:
+curl -I -H "Accept-Encoding: br" https://verify.tudominio.com/assets/core.&lt;hash&gt;.wasm</code></pre>
+          </div>
+
+          <div id="panel-wp" class="tab-panel" role="tabpanel" aria-labelledby="tab-wp" hidden>
+            <button type="button" class="copy-btn" data-copy-target="code-wp">Copiar</button>
+            <pre><code id="code-wp">// Compatible con WordPress en PHP 8.3, 8.4, 8.5 o 8.6
+// 1. Sube keroguard-wordpress-v1.0.0.zip desde WP Admin → Plugins → Añadir nuevo.
+// 2. Define el secreto fuera de la base de datos en wp-config.php:
+
+define('KEROGUARD_SITE_SECRET', 'kg_tu_site_secret_aqui');
+
+// 3. Configura URL del Hub y Site ID en Ajustes → KeroGuard.
+//    Protege Login (fail-closed), Comentarios (honeypot silencioso) y Contact Form 7.</code></pre>
+          </div>
+
+          <div id="panel-php" class="tab-panel" role="tabpanel" aria-labelledby="tab-php" hidden>
+            <button type="button" class="copy-btn" data-copy-target="code-php">Copiar</button>
+            <pre><code id="code-php">&lt;?php
+// Conector PHP 8.3+ — /kg/siteverify o verificación offline Ed25519 JWKS
+use KeroGuard\Client\ClientConfig;
+use KeroGuard\Client\FormHash;
+use KeroGuard\Client\SiteVerifyClient;
+
+$client = new SiteVerifyClient(new ClientConfig(
+    hubBaseUrl: 'https://verify.tudominio.com',
+    siteSecret: getenv('KEROGUARD_SITE_SECRET'),
+    failOpenByAction: ['comment' =&gt; true, 'login' =&gt; false],
+));
+
+$res = $client-&gt;verify(
+    token: $_POST['kg_token'] ?? '',
+    expectedAction: 'signup',
+    expectedOrigin: 'https://tusitio.com',
+    formHash: FormHash::computeFormHash('signup', $_POST),
+);
+
+if ($res-&gt;isHoneypot()) { /* fingir 200 OK silenciosamente sin guardar */ }
+if (!$res-&gt;shouldAllow()) { http_response_code(403); exit; }</code></pre>
+          </div>
+
+          <div id="panel-laravel" class="tab-panel" role="tabpanel" aria-labelledby="tab-laravel" hidden>
+            <button type="button" class="copy-btn" data-copy-target="code-laravel">Copiar</button>
+            <pre><code id="code-laravel">&lt;?php
+// packages/connectors/laravel-middleware (compatible con PHP 8.3+)
+use KeroGuard\Middleware\VerifyKeroGuardRequest;
+
+$middleware = new VerifyKeroGuardRequest($siteVerifyClient, 'https://tusitio.com');
+
+$response = $middleware-&gt;handleArray(
+    postFields: $request-&gt;post(),
+    next: fn (array $fields, $result) =&gt; $controller-&gt;store($fields),
+    action: 'checkout',
+);</code></pre>
+          </div>
+
+          <div id="panel-node" class="tab-panel" role="tabpanel" aria-labelledby="tab-node" hidden>
+            <button type="button" class="copy-btn" data-copy-target="code-node">Copiar</button>
+            <pre><code id="code-node">// Cliente Node.js sin dependencias (también incluye cliente Python 3.10+ stdlib)
+import { siteVerify } from './packages/connectors/examples/node/siteverify.mjs';
+
+const verdict = await siteVerify({
+  hubUrl: 'https://verify.tudominio.com',
+  siteSecret: process.env.KEROGUARD_SITE_SECRET,
+  token: req.body.kg_token,
+  expectedAction: 'signup',
+  expectedOrigin: 'https://tusitio.com',
+  fields: req.body,
+  failOpen: false, // timeout estricto de 1500 ms
+});</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 1rem;">
+      <div class="container">
+        <div class="cta-banner">
+          <h2>¿Listo para reemplazar los CAPTCHAs de terceros bajo tus propias reglas?</h2>
+          <p>
+            KeroGuard v1.0.0 es open-source, verificado con más de 73 vectores criptográficos cruzados y listo para tu servidor Apache, LiteSpeed o WordPress.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="https://github.com/webcien/keroguard" rel="noopener">Explorar en GitHub</a>
+            <a class="btn btn-secondary" href="https://github.com/webcien/keroguard/blob/main/docs/PROTOCOL_V1.md" rel="noopener">Leer Protocolo v1</a>
+            <a class="btn btn-secondary" href="https://github.com/webcien/keroguard/blob/main/docs/PRIVACY_DPIA_TEMPLATE.md" rel="noopener">Plantilla RGPD / DPIA</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div style="display:flex;align-items:center;gap:0.85rem;flex-wrap:wrap;">
+        <img src="../assets/logo.svg" alt="KeroGuard" width="136" height="30" />
+        <span>© 2026 KeroGuard · MIT / Apache-2.0 · keroguard.com</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/webcien/keroguard" rel="noopener">GitHub</a>
+        <a href="https://github.com/webcien/keroguard/blob/main/docs/THREAT_MODEL.md" rel="noopener">Modelo de Amenazas</a>
+        <a href="https://github.com/webcien/keroguard/blob/main/docs/REDTEAM_REPORT.md" rel="noopener">Informe Red-Team</a>
+        <a href="https://github.com/webcien/keroguard/blob/main/docs/CRYPTO_AUDIT_CHECKLIST.md" rel="noopener">Auditoría Cripto</a>
+        <a href="../?lang=en" data-lang-pick="en" hreflang="en">English</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/app.js" defer></script>
+</body>
+</html>

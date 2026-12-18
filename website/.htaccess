@@ -1,0 +1,35 @@
+# =====================================================================
+# KeroGuard Website (keroguard.com) — Apache 2.4 / LiteSpeed
+# English (/) is canonical; auto-serves Spanish (/es/) by device Accept-Language
+# =====================================================================
+
+Options -Indexes
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Auto-serve Spanish (/es/) on root `/` when visitor's primary device language is Spanish,
+    # respecting explicit user selection (?lang=en or cookie kg_lang=en) and never redirecting crawlers.
+    RewriteCond %{REQUEST_URI} ^/(index\.html)?$
+    RewriteCond %{HTTP:Accept-Language} ^es [NC]
+    RewriteCond %{QUERY_STRING} !(^|&)lang=en(&|$) [NC]
+    RewriteCond %{HTTP_COOKIE} !kg_lang=en [NC]
+    RewriteCond %{HTTP_USER_AGENT} !(googlebot|bingbot|slurp|duckduckbot|yandex|baiduspider|applebot|twitterbot|facebookexternalhit|linkedinbot) [NC]
+    RewriteRule ^$ /es/ [R=302,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    Header set X-Frame-Options "SAMEORIGIN"
+
+    <FilesMatch "\.html$">
+        Header append Vary Accept-Language
+        Header set Cache-Control "public, max-age=300, must-revalidate"
+    </FilesMatch>
+
+    <FilesMatch "\.(css|js|svg|jpg|png|webp)$">
+        Header set Cache-Control "public, max-age=604800"
+    </FilesMatch>
+</IfModule>
