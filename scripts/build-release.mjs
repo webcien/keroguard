@@ -123,7 +123,7 @@ zipDirectory(wpStage, wpZip);
 rmSync(stageDir, { recursive: true, force: true });
 
 // ---------------------------------------------------------------------------
-// 3. SHA-256 Checksums
+// 3. SHA-256 Checksums + Sync to website/downloads/ for direct keroguard.com downloads
 // ---------------------------------------------------------------------------
 const artifacts = [
   `keroguard-shared-hosting-v${VERSION}.zip`,
@@ -132,8 +132,14 @@ const artifacts = [
 const lines = artifacts.map((name) => `${sha256File(resolve(outDir, name))}  ${name}`);
 writeFileSync(resolve(outDir, 'release-checksums-sha256.txt'), lines.join('\n') + '\n');
 
+const webDownloadsDir = resolve(rootDir, 'website/downloads');
+mkdirSync(webDownloadsDir, { recursive: true });
+for (const name of [...artifacts, 'release-checksums-sha256.txt']) {
+  copyFileSync(resolve(outDir, name), resolve(webDownloadsDir, name));
+}
+
 for (const name of artifacts) {
   const bytes = readFileSync(resolve(outDir, name)).length;
   console.log(`==> Packaged ${name}: ${(bytes / 1024).toFixed(2)} KB`);
 }
-console.log('==> Wrote release-checksums-sha256.txt');
+console.log('==> Wrote release-checksums-sha256.txt and synced website/downloads/');

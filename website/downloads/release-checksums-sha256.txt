@@ -1,0 +1,2 @@
+531f504a6cf8d26a474b358dbbf00e0a04ddda58c3794049d08203e23e50f836  keroguard-shared-hosting-v1.0.0.zip
+e67ad9005d49a9e9aec91e5451c47e707ad9c23f8f5d12aeba70caa3a942dc8e  keroguard-wordpress-v1.0.0.zip

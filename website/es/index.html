@@ -67,7 +67,7 @@
           <a href="../?lang=en" data-lang-pick="en" hreflang="en">EN</a>
           <a href="./" aria-current="page" data-lang-pick="es" hreflang="es">ES</a>
         </div>
-        <a class="btn btn-primary btn-sm" href="https://github.com/webcien/keroguard/releases" rel="noopener">v1.0.0</a>
+        <a class="btn btn-primary btn-sm" href="#despliegue">Descargar v1.0.0</a>
       </div>
     </div>
   </header>
@@ -89,8 +89,8 @@
           </p>
 
           <div class="hero-cta">
-            <a class="btn btn-primary" href="#despliegue">Instalar en 5 minutos</a>
-            <a class="btn btn-secondary" href="https://github.com/webcien/keroguard" rel="noopener">Ver en GitHub</a>
+            <a class="btn btn-primary" href="#despliegue">Descargar v1.0.0</a>
+            <a class="btn btn-secondary" href="https://github.com/webcien/keroguard" target="_blank" rel="noopener noreferrer">Ver en GitHub ↗</a>
           </div>
 
           <div class="hero-trust" aria-label="Garantías técnicas clave">
@@ -354,11 +354,47 @@
     <section id="despliegue" class="section">
       <div class="container">
         <div class="section-head">
-          <div class="section-kicker">Adopción en 5 Minutos en Hosting Compartido</div>
-          <h2>Sube, activa y calibra en Modo Sombra sin afectar usuarios reales.</h2>
+          <div class="section-kicker">Descarga Directa y Despliegue en 5 Minutos</div>
+          <h2>Descarga v1.0.0 y comienza en Modo Sombra sin afectar usuarios reales.</h2>
           <p class="section-desc">
             Cada sitio nuevo inicia en <strong>Modo Monitor</strong> para auditar distribuciones reales por subgrupo y <code>reason_codes</code> durante 7–14 días antes de activar bloqueos.
           </p>
+        </div>
+
+        <div class="download-grid" aria-label="Descargas directas de paquetes v1.0.0">
+          <div class="dl-card">
+            <div>
+              <div class="dl-head">
+                <h3>Paquete Hosting Compartido (FTP)</h3>
+                <span class="dl-meta">v1.0.0 · 121 KB ZIP</span>
+              </div>
+              <p class="dl-desc">Hub completo Apache 2.4 / LiteSpeed + PHP 8.6, Rust WASM y SDK precompilados (<code>.br</code>/<code>.gz</code>), <code>.htaccess</code>, <code>setup-check.php</code> y autoloader PSR-4 sin Composer.</p>
+            </div>
+            <div class="dl-actions">
+              <a class="btn btn-primary btn-sm" href="../downloads/keroguard-shared-hosting-v1.0.0.zip" download>↓ Descargar ZIP Hosting Compartido</a>
+            </div>
+          </div>
+
+          <div class="dl-card">
+            <div>
+              <div class="dl-head">
+                <h3>Plugin de WordPress (PHP 8.3+)</h3>
+                <span class="dl-meta">v1.0.0 · 5.2 KB ZIP</span>
+              </div>
+              <p class="dl-desc">Listo para subir desde WP Admin → Plugins → Añadir nuevo. Protege Login, Comentarios y Contact Form 7 en PHP 8.3–8.6 conectado a tu Hub.</p>
+            </div>
+            <div class="dl-actions">
+              <a class="btn btn-primary btn-sm" href="../downloads/keroguard-wordpress-v1.0.0.zip" download>↓ Descargar ZIP Plugin WordPress</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="dl-subbar">
+          <a href="../downloads/release-checksums-sha256.txt" target="_blank" rel="noopener">Verificar Checksums SHA-256 ↗</a>
+          <span>·</span>
+          <a href="https://github.com/webcien/keroguard/tree/v1.0.0" target="_blank" rel="noopener noreferrer">Código fuente v1.0.0 en GitHub ↗</a>
+          <span>·</span>
+          <a href="https://github.com/webcien/keroguard/archive/refs/tags/v1.0.0.zip" target="_blank" rel="noopener noreferrer">Monorepo completo (.zip) ↗</a>
         </div>
 
         <div class="deploy-box">
@@ -371,8 +407,13 @@
           </div>
 
           <div id="panel-ftp" class="tab-panel" role="tabpanel" aria-labelledby="tab-ftp">
-            <button type="button" class="copy-btn" data-copy-target="code-ftp">Copiar</button>
-            <pre><code id="code-ftp"># 1. Sube keroguard-shared-hosting-v1.0.0.zip a la raíz de tu cuenta:
+            <div class="tab-dl-row">
+              <span>Paquete listo para subir por cPanel, Plesk, DirectAdmin o FTP (sin Composer obligatorio).</span>
+              <a class="btn btn-primary btn-sm" href="../downloads/keroguard-shared-hosting-v1.0.0.zip" download>↓ Descargar keroguard-shared-hosting-v1.0.0.zip</a>
+            </div>
+            <div class="code-wrap">
+              <button type="button" class="copy-btn" data-copy-target="code-ftp">Copiar</button>
+              <pre><code id="code-ftp"># 1. Sube keroguard-shared-hosting-v1.0.0.zip a la raíz de tu cuenta:
 /home/usuario/keroguard-core/   # Núcleo PHP 8.6 + autoloader PSR-4 sin Composer (FUERA de public_html)
 /home/usuario/keroguard-data/   # master.key (0600) + SQLite WAL por tenant (FUERA de public_html)
 /home/usuario/public_html/      # .htaccess + kg/index.php + assets/*.br/.gz + setup-check.php
@@ -382,11 +423,17 @@ https://verify.tudominio.com/setup-check.php?token=TU_SETUP_TOKEN
 
 # 3. Comprueba cabeceras Brotli de streaming WASM:
 curl -I -H "Accept-Encoding: br" https://verify.tudominio.com/assets/core.&lt;hash&gt;.wasm</code></pre>
+            </div>
           </div>
 
           <div id="panel-wp" class="tab-panel" role="tabpanel" aria-labelledby="tab-wp" hidden>
-            <button type="button" class="copy-btn" data-copy-target="code-wp">Copiar</button>
-            <pre><code id="code-wp">// Compatible con WordPress en PHP 8.3, 8.4, 8.5 o 8.6
+            <div class="tab-dl-row">
+              <span>Sube el archivo directamente en WP Admin → Plugins → Añadir nuevo → Subir plugin (PHP 8.3+).</span>
+              <a class="btn btn-primary btn-sm" href="../downloads/keroguard-wordpress-v1.0.0.zip" download>↓ Descargar keroguard-wordpress-v1.0.0.zip</a>
+            </div>
+            <div class="code-wrap">
+              <button type="button" class="copy-btn" data-copy-target="code-wp">Copiar</button>
+              <pre><code id="code-wp">// Compatible con WordPress en PHP 8.3, 8.4, 8.5 o 8.6
 // 1. Sube keroguard-wordpress-v1.0.0.zip desde WP Admin → Plugins → Añadir nuevo.
 // 2. Define el secreto fuera de la base de datos en wp-config.php:
 
@@ -394,6 +441,7 @@ define('KEROGUARD_SITE_SECRET', 'kg_tu_site_secret_aqui');
 
 // 3. Configura URL del Hub y Site ID en Ajustes → KeroGuard.
 //    Protege Login (fail-closed), Comentarios (honeypot silencioso) y Contact Form 7.</code></pre>
+            </div>
           </div>
 
           <div id="panel-php" class="tab-panel" role="tabpanel" aria-labelledby="tab-php" hidden>
@@ -463,9 +511,10 @@ const verdict = await siteVerify({
             KeroGuard v1.0.0 es open-source, verificado con más de 73 vectores criptográficos cruzados y listo para tu servidor Apache, LiteSpeed o WordPress.
           </p>
           <div class="hero-cta">
-            <a class="btn btn-primary" href="https://github.com/webcien/keroguard" rel="noopener">Explorar en GitHub</a>
-            <a class="btn btn-secondary" href="https://github.com/webcien/keroguard/blob/main/docs/PROTOCOL_V1.md" rel="noopener">Leer Protocolo v1</a>
-            <a class="btn btn-secondary" href="https://github.com/webcien/keroguard/blob/main/docs/PRIVACY_DPIA_TEMPLATE.md" rel="noopener">Plantilla RGPD / DPIA</a>
+            <a class="btn btn-primary" href="../downloads/keroguard-shared-hosting-v1.0.0.zip" download>↓ Descargar ZIP v1.0.0</a>
+            <a class="btn btn-secondary" href="https://github.com/webcien/keroguard" target="_blank" rel="noopener noreferrer">Repositorio en GitHub ↗</a>
+            <a class="btn btn-secondary" href="https://github.com/webcien/keroguard/blob/main/docs/PROTOCOL_V1.md" target="_blank" rel="noopener noreferrer">Leer Protocolo v1 ↗</a>
+            <a class="btn btn-secondary" href="https://github.com/webcien/keroguard/blob/main/docs/PRIVACY_DPIA_TEMPLATE.md" target="_blank" rel="noopener noreferrer">Plantilla RGPD / DPIA ↗</a>
           </div>
         </div>
       </div>
@@ -479,10 +528,10 @@ const verdict = await siteVerify({
         <span>© 2026 KeroGuard · MIT / Apache-2.0 · keroguard.com</span>
       </div>
       <div class="footer-links">
-        <a href="https://github.com/webcien/keroguard" rel="noopener">GitHub</a>
-        <a href="https://github.com/webcien/keroguard/blob/main/docs/THREAT_MODEL.md" rel="noopener">Modelo de Amenazas</a>
-        <a href="https://github.com/webcien/keroguard/blob/main/docs/REDTEAM_REPORT.md" rel="noopener">Informe Red-Team</a>
-        <a href="https://github.com/webcien/keroguard/blob/main/docs/CRYPTO_AUDIT_CHECKLIST.md" rel="noopener">Auditoría Cripto</a>
+        <a href="https://github.com/webcien/keroguard" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="https://github.com/webcien/keroguard/blob/main/docs/THREAT_MODEL.md" target="_blank" rel="noopener noreferrer">Modelo de Amenazas ↗</a>
+        <a href="https://github.com/webcien/keroguard/blob/main/docs/REDTEAM_REPORT.md" target="_blank" rel="noopener noreferrer">Informe Red-Team ↗</a>
+        <a href="https://github.com/webcien/keroguard/blob/main/docs/CRYPTO_AUDIT_CHECKLIST.md" target="_blank" rel="noopener noreferrer">Auditoría Cripto ↗</a>
         <a href="../?lang=en" data-lang-pick="en" hreflang="en">English</a>
       </div>
     </div>

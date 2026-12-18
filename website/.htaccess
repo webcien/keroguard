@@ -29,7 +29,7 @@ DirectoryIndex index.html
         Header set Cache-Control "public, max-age=300, must-revalidate"
     </FilesMatch>
 
-    <FilesMatch "\.(css|js|svg|jpg|png|webp)$">
+    <FilesMatch "\.(css|js|svg|jpg|png|webp|zip|txt)$">
         Header set Cache-Control "public, max-age=604800"
     </FilesMatch>
 </IfModule>
